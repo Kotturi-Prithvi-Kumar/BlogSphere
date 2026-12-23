@@ -1,17 +1,23 @@
 from jose import jwt
+
 from app.utils.security import create_access_token
 from app.config import settings
 
-token = create_access_token({'sub':'1'})
 
-print('Generated JWT:')
-print(token)
+def test_create_and_decode_access_token():
+    # Generate a JWT token
+    token = create_access_token({"sub": "1"})
 
-payload = jwt.decode(token, settings.JWT_SECRET_KEY,algorithms=[settings.JWT_ALGORITHM])
+    # Verify that a token was generated
+    assert token is not None
+    assert isinstance(token, str)
 
-# print("\nDecoded payload:")
-# print(payload)
-# print("\nUser ID:", payload['sub'])
+    # Decode the token
+    payload = jwt.decode(
+        token,
+        settings.JWT_SECRET_KEY,
+        algorithms=[settings.JWT_ALGORITHM]
+    )
 
-print("Generated Token:", token)
-print("Decoded Payload:", payload)
+    # Verify the token payload
+    assert payload["sub"] == "1"

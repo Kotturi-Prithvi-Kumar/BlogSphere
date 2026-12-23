@@ -8,11 +8,12 @@ from app.models.user import User
 from app.utils.security import verify_access_token
 
 
-bearer_scheme = HTTPBearer()
-
+bearer_scheme = HTTPBearer(
+    auto_error=False
+)
 
 def get_current_user(
-    credentials: HTTPAuthorizationCredentials = Depends(bearer_scheme),
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme),
     db: Session = Depends(get_db)
 ):
     credentials_exception = HTTPException(
@@ -20,6 +21,9 @@ def get_current_user(
         detail="Invalid or expired authentication token",
         headers={"WWW-Authenticate": "Bearer"}
     )
+
+    if credentials is None:
+        raise credentials_exception
 
     payload = verify_access_token(credentials.credentials)
 

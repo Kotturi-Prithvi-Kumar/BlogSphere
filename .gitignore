@@ -18,3 +18,30 @@ dist/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Python testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Environment example
+!.env.example
+
+# Database backups
+*.dump
+*.sql
+*.backup
+
+# Python testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
+
+# Allow example environment configuration
+!.env.example

@@ -1,20 +1,34 @@
+
 from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
 from app.routers import auth, posts
 
 app = FastAPI(
-    title='BlogSphere',
-    description='A Full-stack blogging platform',
-    version='1.0.0'
+    title="BlogSphere",
+    description="A Full-stack blogging platform",
+    version="1.0.0"
 )
 
-@app.get('/')
+# CORS configuration
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.get("/")
 def root():
-    return{'Message':'Welcome to BlogSphere API'}
+    return {"Message": "Welcome to BlogSphere API"}
 
-@app.get('/health')
+@app.get("/health")
 def health_check():
-    return{'Status':'Healthy'}
-
+    return {"Status": "Healthy"}
 
 app.include_router(auth.router)
 app.include_router(posts.router)

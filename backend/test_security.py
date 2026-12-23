@@ -1,12 +1,26 @@
-from app.utils.security import (hash_password,verify_password)
+from app.utils.security import hash_password, verify_password
 
-password = 'ILoveYourMom'
 
-hashed = hash_password(password)
+def test_password_hashing():
+    password = "ILoveYourMom"
 
-print('Original:',password)
-print('Hashed:', hashed)
+    hashed = hash_password(password)
 
-print("Correct password:",verify_password(password, hashed))
+    assert hashed != password
+    assert isinstance(hashed, str)
 
-print("Incorrect password:", verify_password('WorngPassword',hashed))
+
+def test_correct_password_verification():
+    password = "ILoveYourMom"
+
+    hashed = hash_password(password)
+
+    assert verify_password(password, hashed) is True
+
+
+def test_incorrect_password_verification():
+    password = "ILoveYourMom"
+
+    hashed = hash_password(password)
+
+    assert verify_password("WrongPassword", hashed) is False

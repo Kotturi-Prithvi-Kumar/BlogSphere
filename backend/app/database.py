@@ -10,7 +10,11 @@ DATABASE_URL = URL.create(drivername='postgresql+psycopg',
                         database=settings.DB_NAME
                         )
 
-engine = create_engine(DATABASE_URL, echo=True)
+engine = create_engine(
+    DATABASE_URL,
+    echo=True,
+    pool_pre_ping=True)
+
 SessionLocal = sessionmaker(autocommit = False,
                             autoflush = False,
                             bind = engine)

@@ -5,7 +5,7 @@ from sqlalchemy import select
 from app.database import get_db
 from app.models.post import Post
 from app.schemas.post import PostCreate, PostResponse, PostUpdate
-from app.routers.auth import get_current_user
+from app.utils.dependencies import get_current_user
 
 router = APIRouter(prefix="/posts", tags=['Posts'])
 
@@ -28,8 +28,8 @@ def create_post(
 
     return new_post
 
-@router.get("/", response_model=list[PostResponse])
-@router.get("/", response_model=list[PostResponse])
+
+
 @router.get("/", response_model=list[PostResponse])
 def get_all_posts(
     skip: int = Query(default=0, ge=0),
@@ -58,9 +58,30 @@ def get_all_posts(
 
 @router.get("/public", response_model=list[PostResponse])
 def get_public_posts(db: Session = Depends(get_db)):
-    posts = db.scalars(select(Post).where(Post.published == True)).all()
+    posts = db.scalars(
+    select(Post).where(Post.published.is_(True))).all()
 
     return posts 
+
+@router.get("/public/{post_id}", response_model=PostResponse)
+def get_public_post(
+    post_id: int,
+    db: Session = Depends(get_db)
+):
+    post = db.scalar(
+        select(Post).where(
+            Post.id == post_id,
+            Post.published.is_(True)
+        )
+    )
+
+    if not post:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Post not found"
+        )
+
+    return post
 
 @router.get("/{post_id}", response_model=PostResponse)
 def get_post(
