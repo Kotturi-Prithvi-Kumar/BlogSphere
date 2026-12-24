@@ -1,47 +1,32 @@
-# Python
-__pycache__/
-*.pyc
-.venv/
-venv/
 
 # Environment variables
 .env
 .env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+
+# Database backups
+*.dump
+*.sql
 
 # Node
 node_modules/
 dist/
 
+# Logs
+*.log
+
 # IDE
 .vscode/
+.idea/
 
-# Operating system
+# OS
 .DS_Store
 Thumbs.db
-
-# Python testing
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Logs
-*.log
-
-# Environment example
-!.env.example
-
-# Database backups
-*.dump
-*.sql
-*.backup
-
-# Python testing
-.pytest_cache/
-.coverage
-htmlcov/
-
-# Logs
-*.log
-
-# Allow example environment configuration
-!.env.example
