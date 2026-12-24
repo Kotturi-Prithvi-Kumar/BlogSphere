@@ -6,7 +6,6 @@ A full-stack blogging platform built with React, FastAPI, and PostgreSQL.
 
 
 
-# BlogSphere — Full-Stack Blogging Platform
 
 BlogSphere is a full-stack blogging application where users can register, authenticate, create articles, manage their posts, and explore published content.
 
