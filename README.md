@@ -4,9 +4,6 @@
 
 A full-stack blogging platform built with React, FastAPI, and PostgreSQL.
 
-## Live Application
-
-Visit BlogSphere: https://blog-sphere-frontend-five.vercel.app/
 
 
 # BlogSphere — Full-Stack Blogging Platform
